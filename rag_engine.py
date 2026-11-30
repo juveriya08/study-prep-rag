@@ -97,6 +97,26 @@ def get_vector_store(
 # ---------------------------------------------------------
 # Core Q&A with Strict Page-Level Citations
 # ---------------------------------------------------------
+def _format_content_to_str(content: Any) -> str:
+    """Safely extracts clean string text from various LLM response formats."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for item in content:
+            if isinstance(item, dict) and "text" in item:
+                parts.append(str(item["text"]))
+            elif isinstance(item, str):
+                parts.append(item)
+            elif hasattr(item, "text"):
+                parts.append(str(item.text))
+            else:
+                parts.append(str(item))
+        if parts:
+            return "\n".join(parts)
+    return str(content)
+
+
 def ask_with_citations(
     question: str,
     k: int = 5,
@@ -193,7 +213,7 @@ def ask_with_citations(
                 SystemMessage(content=system_prompt),
                 HumanMessage(content=f"Student Question: {question.strip()}"),
             ])
-            answer_text = response.content if isinstance(response.content, str) else str(response.content)
+            answer_text = _format_content_to_str(response.content)
             if answer_text:
                 break
         except Exception as llm_err:
