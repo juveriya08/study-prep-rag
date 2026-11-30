@@ -1,0 +1,31 @@
+# Environment variables and API keys
+.env
+.env.local
+*.env
+
+# ChromaDB vector store directory and sqlite files
+chroma_db/
+*.sqlite3
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Streamlit internal secrets
+.streamlit/secrets.toml
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
